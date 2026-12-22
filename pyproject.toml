@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-ai-bench"
+version = "1.0.0"
+description = "Local AI Speed & Accuracy Tester for OpenAI-compatible servers such as Ollama and LM Studio."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shervin Wilkinson" }]
+keywords = ["llm", "benchmark", "ollama", "lm-studio", "local-ai"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: System :: Benchmark",
+]
+
+[project.scripts]
+local-ai-bench = "local_ai_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["local_ai_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

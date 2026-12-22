@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="dark light"/>
+  <title>Local AI Speed &amp; Accuracy Report</title>
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("local-ai-bench-theme"); } catch (err) {}
+      var theme = (stored === "light" || stored === "dark")
+        ? stored
+        : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root, html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #070b14;
+      --bg-glow: #12203a;
+      --panel: #10182a;
+      --card: #0c1424;
+      --line: #223049;
+      --text: #e5eefc;
+      --muted: #93a4c3;
+      --accent: #5eead4;
+      --fail: #fb7185;
+      --pass: #34d399;
+      --banner-bg: #3f2a12;
+      --banner-text: #fde68a;
+      --banner-line: #b45309;
+      --chart-bg: #0b1220;
+      --chart-axis: #64748b;
+      --chart-grid: #1e293b;
+      --chart-label: #dbe7f5;
+      --toggle-bg: #0c1424;
+      --toggle-line: #334155;
+      --series-0: #5eead4;
+      --series-1: #38bdf8;
+      --series-2: #fbbf24;
+      --series-3: #f472b6;
+      --series-4: #a78bfa;
+      --series-5: #fb7185;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --bg-glow: #e8eef8;
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --line: #d5deea;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --fail: #be123c;
+      --pass: #047857;
+      --banner-bg: #fff7ed;
+      --banner-text: #9a3412;
+      --banner-line: #fdba74;
+      --chart-bg: #f8fafc;
+      --chart-axis: #64748b;
+      --chart-grid: #e2e8f0;
+      --chart-label: #1e293b;
+      --toggle-bg: #ffffff;
+      --toggle-line: #cbd5e1;
+      --series-0: #0f766e;
+      --series-1: #0369a1;
+      --series-2: #b45309;
+      --series-3: #be185d;
+      --series-4: #6d28d9;
+      --series-5: #be123c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-glow), var(--bg) 42%);
+      color: var(--text);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 20px;
+      background: color-mix(in srgb, var(--panel) 88%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--toggle-line);
+      background: var(--toggle-bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    html[data-theme="dark"] .icon-moon,
+    html[data-theme="light"] .icon-sun { display: none; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 64px; }
+    h1, h2, h3 { margin: 0 0 12px; color: var(--text); }
+    p, li { color: var(--muted); line-height: 1.5; }
+    .banner {
+      background: var(--banner-bg);
+      color: var(--banner-text);
+      border: 1px solid var(--banner-line);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .card p { color: var(--muted); }
+    .metric { color: var(--text); font-size: 28px; margin: 0 0 6px; }
+    .metric span { font-size: 13px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 14px; color: var(--text); }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    td { color: var(--text); }
+    .pass { color: var(--pass); font-weight: 700; }
+    .fail { color: var(--fail); font-weight: 700; }
+    .charts { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .chart { min-width: 0; }
+    svg.chart-svg { width: 100%; height: auto; border-radius: 12px; display: block; }
+    .chart-bg { fill: var(--chart-bg); }
+    .chart-axis { stroke: var(--chart-axis); }
+    .chart-grid { stroke: var(--chart-grid); }
+    .chart-label { fill: var(--chart-label); }
+    .chart-svg circle { stroke: var(--chart-bg); }
+    .series-0 { fill: var(--series-0); background: var(--series-0); }
+    .series-1 { fill: var(--series-1); background: var(--series-1); }
+    .series-2 { fill: var(--series-2); background: var(--series-2); }
+    .series-3 { fill: var(--series-3); background: var(--series-3); }
+    .series-4 { fill: var(--series-4); background: var(--series-4); }
+    .series-5 { fill: var(--series-5); background: var(--series-5); }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 99px; margin-right: 6px; }
+    code {
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 0.92em;
+    }
+    .phone-hint { display: none; }
+    @media (min-width: 900px) {
+      .charts { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 899px) {
+      .phone-hint { display: block; }
+      .chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      svg.chart-svg { min-width: 640px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <p class="topbar-title">Local AI Speed &amp; Accuracy Report</p>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle dark / light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 14.3A8.5 8.5 0 1 1 9.7 3a7 7 0 0 0 11.3 11.3z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="banner">Demo run: replies and timings are simulated. Re-run on the RTX 5080 PC for live numbers.</div>
+    <section class="hero">
+      <h1>Local AI Speed &amp; Accuracy Report</h1>
+      <p>Generated 2026-12-22T23:34:29+00:00 · local-ai-bench 1.0.0</p>
+      <p>Overall winner: <strong style="color:var(--text)">qwen2.5:14b</strong>
+         · 100.0% accuracy</p>
+      <div class="grid">
+        <div class="card"><h3>CPU</h3><p>AMD Ryzen 7 9800X3D</p></div>
+        <div class="card"><h3>GPU</h3><p>NVIDIA GeForce RTX 5080 (16.0 GB)</p></div>
+        <div class="card"><h3>RAM</h3><p>32 GB DDR5</p></div>
+        <div class="card"><h3>OS</h3><p>Windows 11 Pro</p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Model cards</h2>
+      <div class="grid"><article class='card'><h3>llama3.1:8b</h3><p class='metric'>86.2% <span>accuracy</span></p><p>118.7 tok/s · TTFT 0.094s · latency 0.342s</p></article><article class='card'><h3>qwen2.5:14b</h3><p class='metric'>100.0% <span>accuracy</span></p><p>62.2 tok/s · TTFT 0.149s · latency 0.636s</p></article><article class='card'><h3>mistral:7b</h3><p class='metric'>67.3% <span>accuracy</span></p><p>133.6 tok/s · TTFT 0.084s · latency 0.225s</p></article><article class='card'><h3>gemma2:9b</h3><p class='metric'>84.1% <span>accuracy</span></p><p>98.4 tok/s · TTFT 0.107s · latency 0.382s</p></article></div>
+    </section>
+
+    <section class="panel">
+      <h2>Speed vs accuracy</h2>
+      <p class="phone-hint">On a phone, swipe each chart sideways to read the axis labels.</p>
+      <div class="legend"><span><i class='series-0'></i>llama3.1:8b</span><span><i class='series-1'></i>qwen2.5:14b</span><span><i class='series-2'></i>mistral:7b</span><span><i class='series-3'></i>gemma2:9b</span></div>
+      <div class="charts">
+        <div class="chart"><svg class="chart-svg" viewBox="0 0 640 380" role="img" aria-label="Tokens per second versus accuracy"><rect class="chart-bg" x="0" y="0" width="640" height="380"/><line class="chart-axis" x1="64" y1="28" x2="64" y2="324" stroke-width="1.5"/><line class="chart-axis" x1="64" y1="324" x2="612" y2="324" stroke-width="1.5"/><text class="chart-label" x="320.0" y="366" text-anchor="middle" font-size="15">Average tokens / sec</text><text class="chart-label" x="18" y="190.0" text-anchor="middle" font-size="15" transform="rotate(-90 18 190.0)">Accuracy %</text><line class="chart-grid" x1="64" y1="324.0" x2="612" y2="324.0"/><text class="chart-label" x="54" y="329.0" text-anchor="end" font-size="14">0</text><line class="chart-grid" x1="64" y1="250.0" x2="612" y2="250.0"/><text class="chart-label" x="54" y="255.0" text-anchor="end" font-size="14">25</text><line class="chart-grid" x1="64" y1="176.0" x2="612" y2="176.0"/><text class="chart-label" x="54" y="181.0" text-anchor="end" font-size="14">50</text><line class="chart-grid" x1="64" y1="102.0" x2="612" y2="102.0"/><text class="chart-label" x="54" y="107.0" text-anchor="end" font-size="14">75</text><line class="chart-grid" x1="64" y1="28.0" x2="612" y2="28.0"/><text class="chart-label" x="54" y="33.0" text-anchor="end" font-size="14">100</text><text class="chart-label" x="64.0" y="346" text-anchor="middle" font-size="14">0</text><text class="chart-label" x="201.0" y="346" text-anchor="middle" font-size="14">37</text><text class="chart-label" x="338.0" y="346" text-anchor="middle" font-size="14">75</text><text class="chart-label" x="475.0" y="346" text-anchor="middle" font-size="14">112</text><text class="chart-label" x="612.0" y="346" text-anchor="middle" font-size="14">150</text><circle class="series-0" cx="498.7" cy="68.7" r="9" stroke-width="2"><title>llama3.1:8b: 86.2% at 118.7 tok/s</title></circle><circle class="series-1" cx="291.8" cy="28.0" r="9" stroke-width="2"><title>qwen2.5:14b: 100.0% at 62.2 tok/s</title></circle><circle class="series-2" cx="553.3" cy="124.8" r="9" stroke-width="2"><title>mistral:7b: 67.3% at 133.6 tok/s</title></circle><circle class="series-3" cx="424.3" cy="75.2" r="9" stroke-width="2"><title>gemma2:9b: 84.1% at 98.4 tok/s</title></circle></svg></div>
+        <div class="chart"><svg class="chart-svg" viewBox="0 0 760 400" role="img" aria-label="Accuracy by category"><rect class="chart-bg" x="0" y="0" width="760" height="400"/><line class="chart-axis" x1="56" y1="322" x2="744" y2="322" stroke-width="1.5"/><text class="chart-label" x="46" y="327.0" text-anchor="end" font-size="14">0</text><text class="chart-label" x="46" y="252.5" text-anchor="end" font-size="14">25</text><text class="chart-label" x="46" y="178.0" text-anchor="end" font-size="14">50</text><text class="chart-label" x="46" y="103.5" text-anchor="end" font-size="14">75</text><text class="chart-label" x="46" y="29.0" text-anchor="end" font-size="14">100</text><text class="chart-label" x="141.5" y="346" text-anchor="middle" font-size="14">IT</text><text class="chart-label" x="141.5" y="364" text-anchor="middle" font-size="14">Troubleshooting</text><rect class="series-0" x="64.0" y="83.6" width="28.2" height="238.4" rx="2"><title>llama3.1:8b: 80.0%</title></rect><rect class="series-1" x="98.2" y="24.0" width="28.2" height="298.0" rx="2"><title>qwen2.5:14b: 100.0%</title></rect><rect class="series-2" x="132.4" y="131.3" width="28.2" height="190.7" rx="2"><title>mistral:7b: 64.0%</title></rect><rect class="series-3" x="166.6" y="83.6" width="28.2" height="238.4" rx="2"><title>gemma2:9b: 80.0%</title></rect><text class="chart-label" x="312.5" y="346" text-anchor="middle" font-size="14">Python /</text><text class="chart-label" x="312.5" y="364" text-anchor="middle" font-size="14">Bash coding</text><rect class="series-0" x="235.0" y="68.7" width="28.2" height="253.3" rx="2"><title>llama3.1:8b: 85.0%</title></rect><rect class="series-1" x="269.2" y="24.0" width="28.2" height="298.0" rx="2"><title>qwen2.5:14b: 100.0%</title></rect><rect class="series-2" x="303.4" y="113.4" width="28.2" height="208.6" rx="2"><title>mistral:7b: 70.0%</title></rect><rect class="series-3" x="337.6" y="63.7" width="28.2" height="258.3" rx="2"><title>gemma2:9b: 86.7%</title></rect><text class="chart-label" x="483.5" y="346" text-anchor="middle" font-size="14">JSON</text><text class="chart-label" x="483.5" y="364" text-anchor="middle" font-size="14">extraction</text><rect class="series-0" x="406.0" y="24.0" width="28.2" height="298.0" rx="2"><title>llama3.1:8b: 100.0%</title></rect><rect class="series-1" x="440.2" y="24.0" width="28.2" height="298.0" rx="2"><title>qwen2.5:14b: 100.0%</title></rect><rect class="series-2" x="474.4" y="97.9" width="28.2" height="224.1" rx="2"><title>mistral:7b: 75.2%</title></rect><rect class="series-3" x="508.6" y="55.0" width="28.2" height="267.0" rx="2"><title>gemma2:9b: 89.6%</title></rect><text class="chart-label" x="654.5" y="346" text-anchor="middle" font-size="14">Logic /</text><text class="chart-label" x="654.5" y="364" text-anchor="middle" font-size="14">reasoning</text><rect class="series-0" x="577.0" y="83.6" width="28.2" height="238.4" rx="2"><title>llama3.1:8b: 80.0%</title></rect><rect class="series-1" x="611.2" y="24.0" width="28.2" height="298.0" rx="2"><title>qwen2.5:14b: 100.0%</title></rect><rect class="series-2" x="645.4" y="143.2" width="28.2" height="178.8" rx="2"><title>mistral:7b: 60.0%</title></rect><rect class="series-3" x="679.6" y="83.6" width="28.2" height="238.4" rx="2"><title>gemma2:9b: 80.0%</title></rect></svg></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Leaderboard</h2>
+      <p class="phone-hint">On a phone, swipe each table sideways to see every column.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Accuracy %</th><th>tok/s</th><th>TTFT s</th><th>Latency s</th><th>p95 s</th></tr></thead>
+        <tbody><tr><td>qwen2.5:14b</td><td>100.00</td><td>62.22</td><td>0.149</td><td>0.636</td><td>1.678</td></tr><tr><td>llama3.1:8b</td><td>86.25</td><td>118.70</td><td>0.094</td><td>0.342</td><td>0.913</td></tr><tr><td>gemma2:9b</td><td>84.07</td><td>98.39</td><td>0.107</td><td>0.382</td><td>1.065</td></tr><tr><td>mistral:7b</td><td>67.30</td><td>133.62</td><td>0.084</td><td>0.225</td><td>0.437</td></tr></tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Category winners</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Winner</th><th>Accuracy %</th><th>tok/s</th></tr></thead>
+        <tbody><tr><td>IT Troubleshooting</td><td>qwen2.5:14b</td><td>100.00</td><td>60.82</td></tr><tr><td>Python/Bash Coding</td><td>qwen2.5:14b</td><td>100.00</td><td>62.72</td></tr><tr><td>Structured JSON Extraction</td><td>llama3.1:8b</td><td>100.00</td><td>118.76</td></tr><tr><td>Logic/Reasoning</td><td>qwen2.5:14b</td><td>100.00</td><td>63.50</td></tr></tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Per-prompt results</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Prompt</th><th>Category</th><th>Result</th><th>Score</th><th>tok/s</th><th>TTFT</th><th>Latency</th></tr></thead>
+        <tbody><tr><td>llama3.1:8b</td><td><code>it-01</code> Kernel-Power Event ID 41 under GPU load</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>120.53</td><td>0.084</td><td>0.989</td></tr><tr><td>llama3.1:8b</td><td><code>it-02</code> IP works, hostnames fail</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>119.05</td><td>0.080</td><td>0.483</td></tr><tr><td>llama3.1:8b</td><td><code>it-03</code> Disk writes fail while df -h looks fine</td><td>IT Troubleshooting</td><td class='fail'>FAIL</td><td>0.00</td><td>113.11</td><td>0.103</td><td>0.386</td></tr><tr><td>llama3.1:8b</td><td><code>it-04</code> Docker container exits immediately</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>120.16</td><td>0.099</td><td>0.632</td></tr><tr><td>llama3.1:8b</td><td><code>it-05</code> VPN connected, internal host unreachable</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>123.92</td><td>0.084</td><td>0.512</td></tr><tr><td>llama3.1:8b</td><td><code>code-01</code> Parse an auth log line</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>116.40</td><td>0.085</td><td>0.909</td></tr><tr><td>llama3.1:8b</td><td><code>code-02</code> Find duplicate IP addresses</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>120.39</td><td>0.092</td><td>0.424</td></tr><tr><td>llama3.1:8b</td><td><code>code-03</code> Count ERROR lines in a log</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>117.48</td><td>0.078</td><td>0.146</td></tr><tr><td>llama3.1:8b</td><td><code>code-04</code> Redact API-style secrets</td><td>Python/Bash Coding</td><td class='fail'>FAIL</td><td>0.25</td><td>118.29</td><td>0.109</td><td>0.219</td></tr><tr><td>llama3.1:8b</td><td><code>code-05</code> Find the PID listening on port 8080</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>117.96</td><td>0.074</td><td>0.270</td></tr><tr><td>llama3.1:8b</td><td><code>json-01</code> Extract an incident ticket from email</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>113.81</td><td>0.099</td><td>0.178</td></tr><tr><td>llama3.1:8b</td><td><code>json-02</code> Normalize a GPU inventory blurb</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>120.92</td><td>0.103</td><td>0.177</td></tr><tr><td>llama3.1:8b</td><td><code>json-03</code> Extract CVE advisory fields</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>120.55</td><td>0.112</td><td>0.120</td></tr><tr><td>llama3.1:8b</td><td><code>json-04</code> Parse a change-window request</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>114.69</td><td>0.095</td><td>0.121</td></tr><tr><td>llama3.1:8b</td><td><code>json-05</code> Summarize a short error burst</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>123.85</td><td>0.096</td><td>0.129</td></tr><tr><td>llama3.1:8b</td><td><code>logic-01</code> 99.9% monthly downtime budget</td><td>Logic/Reasoning</td><td class='fail'>FAIL</td><td>0.00</td><td>118.17</td><td>0.095</td><td>0.205</td></tr><tr><td>llama3.1:8b</td><td><code>logic-02</code> Usable hosts in a /27</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>112.55</td><td>0.093</td><td>0.218</td></tr><tr><td>llama3.1:8b</td><td><code>logic-03</code> Pick the valid backup window</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>123.44</td><td>0.095</td><td>0.233</td></tr><tr><td>llama3.1:8b</td><td><code>logic-04</code> Isolate the failing layer</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>118.92</td><td>0.111</td><td>0.262</td></tr><tr><td>llama3.1:8b</td><td><code>logic-05</code> Valid deploy order</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>119.74</td><td>0.101</td><td>0.235</td></tr><tr><td>qwen2.5:14b</td><td><code>it-01</code> Kernel-Power Event ID 41 under GPU load</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>65.59</td><td>0.147</td><td>1.809</td></tr><tr><td>qwen2.5:14b</td><td><code>it-02</code> IP works, hostnames fail</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>57.19</td><td>0.155</td><td>0.994</td></tr><tr><td>qwen2.5:14b</td><td><code>it-03</code> Disk writes fail while df -h looks fine</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>57.33</td><td>0.148</td><td>0.846</td></tr><tr><td>qwen2.5:14b</td><td><code>it-04</code> Docker container exits immediately</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>62.08</td><td>0.160</td><td>1.191</td></tr><tr><td>qwen2.5:14b</td><td><code>it-05</code> VPN connected, internal host unreachable</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>61.90</td><td>0.157</td><td>1.013</td></tr><tr><td>qwen2.5:14b</td><td><code>code-01</code> Parse an auth log line</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>63.31</td><td>0.155</td><td>1.671</td></tr><tr><td>qwen2.5:14b</td><td><code>code-02</code> Find duplicate IP addresses</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>67.69</td><td>0.147</td><td>0.738</td></tr><tr><td>qwen2.5:14b</td><td><code>code-03</code> Count ERROR lines in a log</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>62.32</td><td>0.161</td><td>0.322</td></tr><tr><td>qwen2.5:14b</td><td><code>code-04</code> Redact API-style secrets</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>60.38</td><td>0.160</td><td>0.441</td></tr><tr><td>qwen2.5:14b</td><td><code>code-05</code> Find the PID listening on port 8080</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>59.91</td><td>0.156</td><td>0.539</td></tr><tr><td>qwen2.5:14b</td><td><code>json-01</code> Extract an incident ticket from email</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>65.41</td><td>0.140</td><td>0.277</td></tr><tr><td>qwen2.5:14b</td><td><code>json-02</code> Normalize a GPU inventory blurb</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>61.96</td><td>0.133</td><td>0.279</td></tr><tr><td>qwen2.5:14b</td><td><code>json-03</code> Extract CVE advisory fields</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>60.28</td><td>0.153</td><td>0.170</td></tr><tr><td>qwen2.5:14b</td><td><code>json-04</code> Parse a change-window request</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>56.31</td><td>0.160</td><td>0.214</td></tr><tr><td>qwen2.5:14b</td><td><code>json-05</code> Summarize a short error burst</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>65.34</td><td>0.162</td><td>0.224</td></tr><tr><td>qwen2.5:14b</td><td><code>logic-01</code> 99.9% monthly downtime budget</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>63.82</td><td>0.134</td><td>0.416</td></tr><tr><td>qwen2.5:14b</td><td><code>logic-02</code> Usable hosts in a /27</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>56.55</td><td>0.162</td><td>0.409</td></tr><tr><td>qwen2.5:14b</td><td><code>logic-03</code> Pick the valid backup window</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>67.48</td><td>0.129</td><td>0.381</td></tr><tr><td>qwen2.5:14b</td><td><code>logic-04</code> Isolate the failing layer</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>64.31</td><td>0.130</td><td>0.410</td></tr><tr><td>qwen2.5:14b</td><td><code>logic-05</code> Valid deploy order</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>65.33</td><td>0.142</td><td>0.387</td></tr><tr><td>mistral:7b</td><td><code>it-01</code> Kernel-Power Event ID 41 under GPU load</td><td>IT Troubleshooting</td><td class='fail'>FAIL</td><td>0.20</td><td>135.46</td><td>0.098</td><td>0.230</td></tr><tr><td>mistral:7b</td><td><code>it-02</code> IP works, hostnames fail</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>137.66</td><td>0.082</td><td>0.430</td></tr><tr><td>mistral:7b</td><td><code>it-03</code> Disk writes fail while df -h looks fine</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>137.99</td><td>0.076</td><td>0.366</td></tr><tr><td>mistral:7b</td><td><code>it-04</code> Docker container exits immediately</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>129.59</td><td>0.070</td><td>0.564</td></tr><tr><td>mistral:7b</td><td><code>it-05</code> VPN connected, internal host unreachable</td><td>IT Troubleshooting</td><td class='fail'>FAIL</td><td>0.00</td><td>128.44</td><td>0.089</td><td>0.230</td></tr><tr><td>mistral:7b</td><td><code>code-01</code> Parse an auth log line</td><td>Python/Bash Coding</td><td class='fail'>FAIL</td><td>0.00</td><td>130.83</td><td>0.093</td><td>0.192</td></tr><tr><td>mistral:7b</td><td><code>code-02</code> Find duplicate IP addresses</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>137.39</td><td>0.080</td><td>0.371</td></tr><tr><td>mistral:7b</td><td><code>code-03</code> Count ERROR lines in a log</td><td>Python/Bash Coding</td><td class='fail'>FAIL</td><td>0.50</td><td>132.30</td><td>0.081</td><td>0.126</td></tr><tr><td>mistral:7b</td><td><code>code-04</code> Redact API-style secrets</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>132.96</td><td>0.098</td><td>0.226</td></tr><tr><td>mistral:7b</td><td><code>code-05</code> Find the PID listening on port 8080</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>135.63</td><td>0.090</td><td>0.259</td></tr><tr><td>mistral:7b</td><td><code>json-01</code> Extract an incident ticket from email</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>127.63</td><td>0.100</td><td>0.170</td></tr><tr><td>mistral:7b</td><td><code>json-02</code> Normalize a GPU inventory blurb</td><td>Structured JSON Extraction</td><td class='fail'>FAIL</td><td>0.00</td><td>134.80</td><td>0.062</td><td>0.085</td></tr><tr><td>mistral:7b</td><td><code>json-03</code> Extract CVE advisory fields</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>131.44</td><td>0.096</td><td>0.104</td></tr><tr><td>mistral:7b</td><td><code>json-04</code> Parse a change-window request</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>136.24</td><td>0.085</td><td>0.107</td></tr><tr><td>mistral:7b</td><td><code>json-05</code> Summarize a short error burst</td><td>Structured JSON Extraction</td><td class='fail'>FAIL</td><td>0.76</td><td>136.78</td><td>0.086</td><td>0.115</td></tr><tr><td>mistral:7b</td><td><code>logic-01</code> 99.9% monthly downtime budget</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>136.76</td><td>0.086</td><td>0.218</td></tr><tr><td>mistral:7b</td><td><code>logic-02</code> Usable hosts in a /27</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>137.21</td><td>0.085</td><td>0.187</td></tr><tr><td>mistral:7b</td><td><code>logic-03</code> Pick the valid backup window</td><td>Logic/Reasoning</td><td class='fail'>FAIL</td><td>0.00</td><td>126.22</td><td>0.067</td><td>0.162</td></tr><tr><td>mistral:7b</td><td><code>logic-04</code> Isolate the failing layer</td><td>Logic/Reasoning</td><td class='fail'>FAIL</td><td>0.00</td><td>136.85</td><td>0.076</td><td>0.171</td></tr><tr><td>mistral:7b</td><td><code>logic-05</code> Valid deploy order</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>130.17</td><td>0.072</td><td>0.195</td></tr><tr><td>gemma2:9b</td><td><code>it-01</code> Kernel-Power Event ID 41 under GPU load</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>95.15</td><td>0.095</td><td>1.241</td></tr><tr><td>gemma2:9b</td><td><code>it-02</code> IP works, hostnames fail</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>100.26</td><td>0.111</td><td>0.590</td></tr><tr><td>gemma2:9b</td><td><code>it-03</code> Disk writes fail while df -h looks fine</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>101.17</td><td>0.114</td><td>0.509</td></tr><tr><td>gemma2:9b</td><td><code>it-04</code> Docker container exits immediately</td><td>IT Troubleshooting</td><td class='fail'>FAIL</td><td>0.00</td><td>100.76</td><td>0.107</td><td>0.316</td></tr><tr><td>gemma2:9b</td><td><code>it-05</code> VPN connected, internal host unreachable</td><td>IT Troubleshooting</td><td class='pass'>PASS</td><td>1.00</td><td>101.93</td><td>0.098</td><td>0.618</td></tr><tr><td>gemma2:9b</td><td><code>code-01</code> Parse an auth log line</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>101.91</td><td>0.114</td><td>1.056</td></tr><tr><td>gemma2:9b</td><td><code>code-02</code> Find duplicate IP addresses</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>96.86</td><td>0.099</td><td>0.511</td></tr><tr><td>gemma2:9b</td><td><code>code-03</code> Count ERROR lines in a log</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>91.32</td><td>0.123</td><td>0.211</td></tr><tr><td>gemma2:9b</td><td><code>code-04</code> Redact API-style secrets</td><td>Python/Bash Coding</td><td class='pass'>PASS</td><td>1.00</td><td>98.26</td><td>0.094</td><td>0.267</td></tr><tr><td>gemma2:9b</td><td><code>code-05</code> Find the PID listening on port 8080</td><td>Python/Bash Coding</td><td class='fail'>FAIL</td><td>0.33</td><td>99.18</td><td>0.097</td><td>0.187</td></tr><tr><td>gemma2:9b</td><td><code>json-01</code> Extract an incident ticket from email</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>95.90</td><td>0.102</td><td>0.195</td></tr><tr><td>gemma2:9b</td><td><code>json-02</code> Normalize a GPU inventory blurb</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>100.11</td><td>0.117</td><td>0.207</td></tr><tr><td>gemma2:9b</td><td><code>json-03</code> Extract CVE advisory fields</td><td>Structured JSON Extraction</td><td class='fail'>FAIL</td><td>0.48</td><td>93.04</td><td>0.114</td><td>0.125</td></tr><tr><td>gemma2:9b</td><td><code>json-04</code> Parse a change-window request</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>96.21</td><td>0.102</td><td>0.133</td></tr><tr><td>gemma2:9b</td><td><code>json-05</code> Summarize a short error burst</td><td>Structured JSON Extraction</td><td class='pass'>PASS</td><td>1.00</td><td>99.45</td><td>0.101</td><td>0.141</td></tr><tr><td>gemma2:9b</td><td><code>logic-01</code> 99.9% monthly downtime budget</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>94.96</td><td>0.114</td><td>0.303</td></tr><tr><td>gemma2:9b</td><td><code>logic-02</code> Usable hosts in a /27</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>102.20</td><td>0.126</td><td>0.263</td></tr><tr><td>gemma2:9b</td><td><code>logic-03</code> Pick the valid backup window</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>100.39</td><td>0.110</td><td>0.279</td></tr><tr><td>gemma2:9b</td><td><code>logic-04</code> Isolate the failing layer</td><td>Logic/Reasoning</td><td class='pass'>PASS</td><td>1.00</td><td>102.99</td><td>0.095</td><td>0.270</td></tr><tr><td>gemma2:9b</td><td><code>logic-05</code> Valid deploy order</td><td>Logic/Reasoning</td><td class='fail'>FAIL</td><td>0.00</td><td>95.68</td><td>0.104</td><td>0.208</td></tr></tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById("theme-toggle");
+      var storageKey = "local-ai-bench-theme";
+
+      function currentTheme() {
+        return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+      }
+
+      function applyTheme(theme, persist) {
+        root.setAttribute("data-theme", theme);
+        if (persist) {
+          try { localStorage.setItem(storageKey, theme); } catch (err) {}
+        }
+        var next = theme === "dark" ? "light" : "dark";
+        button.setAttribute("aria-label", "Switch to " + next + " mode");
+        button.setAttribute("title", "Switch to " + next + " mode");
+      }
+
+      applyTheme(currentTheme(), false);
+
+      button.addEventListener("click", function () {
+        applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+      });
+
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function (event) {
+        var stored = null;
+        try { stored = localStorage.getItem(storageKey); } catch (err) {}
+        if (stored === "light" || stored === "dark") return;
+        applyTheme(event.matches ? "light" : "dark", false);
+      });
+    })();
+  </script>
+</body>
+</html>

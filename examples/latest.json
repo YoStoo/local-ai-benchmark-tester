@@ -1,0 +1,3184 @@
+{
+  "tool": "local-ai-bench",
+  "version": "1.0.0",
+  "generated_at": "2026-12-22T23:34:29+00:00",
+  "demo": true,
+  "provider": {
+    "name": "demo",
+    "base_url": null
+  },
+  "settings": {
+    "timeout_s": 120.0,
+    "temperature": 0.0,
+    "warmup": false,
+    "max_tokens_override": null
+  },
+  "hardware": {
+    "hostname": "shervin-rtx5080",
+    "os": "Windows 11",
+    "os_release": "Windows 11 Pro",
+    "python": "3.12.3",
+    "cpu": "AMD Ryzen 7 9800X3D",
+    "cpu_cores_logical": 16,
+    "ram_gb": 32.0,
+    "ram_detail": "32 GB DDR5",
+    "gpu_name": "NVIDIA GeForce RTX 5080",
+    "gpu_vram_gb": 16.0,
+    "gpu_driver": "sample-profile",
+    "gpu_source": "sample_profile",
+    "hardware_source": "sample_profile",
+    "runner_host": {
+      "hostname": "shervin-rtx5080",
+      "os": "Windows 11",
+      "os_release": "Windows 11 Pro",
+      "python": "3.12.3",
+      "cpu": "AMD Ryzen 7 9800X3D",
+      "cpu_cores_logical": 16,
+      "ram_gb": 32.0,
+      "ram_detail": "32 GB DDR5",
+      "hardware_source": "sample_profile",
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "gpu_vram_gb": 16.0,
+      "gpu_driver": "sample-profile",
+      "gpu_source": "sample_profile"
+    }
+  },
+  "recommended_models": [
+    {
+      "id": "llama3.1:8b",
+      "label": "Llama 3.1 8B",
+      "why": "Fast daily driver that fits easily in 16 GB VRAM.",
+      "ollama_pull": "ollama pull llama3.1:8b"
+    },
+    {
+      "id": "qwen2.5:14b",
+      "label": "Qwen2.5 14B",
+      "why": "Stronger coding and JSON quality; Q4 weights still fit a 16 GB RTX 5080.",
+      "ollama_pull": "ollama pull qwen2.5:14b"
+    },
+    {
+      "id": "mistral:7b",
+      "label": "Mistral 7B",
+      "why": "Small, quick baseline for speed comparisons.",
+      "ollama_pull": "ollama pull mistral:7b"
+    },
+    {
+      "id": "gemma2:9b",
+      "label": "Gemma 2 9B",
+      "why": "Solid structured-output model that stays inside 16 GB VRAM.",
+      "ollama_pull": "ollama pull gemma2:9b"
+    }
+  ],
+  "models": [
+    "llama3.1:8b",
+    "qwen2.5:14b",
+    "mistral:7b",
+    "gemma2:9b"
+  ],
+  "prompts": [
+    {
+      "id": "it-01",
+      "category": "it_troubleshooting",
+      "title": "Kernel-Power Event ID 41 under GPU load",
+      "grader_type": "keyword_groups"
+    },
+    {
+      "id": "it-02",
+      "category": "it_troubleshooting",
+      "title": "IP works, hostnames fail",
+      "grader_type": "keyword_groups"
+    },
+    {
+      "id": "it-03",
+      "category": "it_troubleshooting",
+      "title": "Disk writes fail while df -h looks fine",
+      "grader_type": "keyword_groups"
+    },
+    {
+      "id": "it-04",
+      "category": "it_troubleshooting",
+      "title": "Docker container exits immediately",
+      "grader_type": "keyword_groups"
+    },
+    {
+      "id": "it-05",
+      "category": "it_troubleshooting",
+      "title": "VPN connected, internal host unreachable",
+      "grader_type": "keyword_groups"
+    },
+    {
+      "id": "code-01",
+      "category": "coding",
+      "title": "Parse an auth log line",
+      "grader_type": "python_tests"
+    },
+    {
+      "id": "code-02",
+      "category": "coding",
+      "title": "Find duplicate IP addresses",
+      "grader_type": "python_tests"
+    },
+    {
+      "id": "code-03",
+      "category": "coding",
+      "title": "Count ERROR lines in a log",
+      "grader_type": "regex_all"
+    },
+    {
+      "id": "code-04",
+      "category": "coding",
+      "title": "Redact API-style secrets",
+      "grader_type": "python_tests"
+    },
+    {
+      "id": "code-05",
+      "category": "coding",
+      "title": "Find the PID listening on port 8080",
+      "grader_type": "regex_all"
+    },
+    {
+      "id": "json-01",
+      "category": "json_extraction",
+      "title": "Extract an incident ticket from email",
+      "grader_type": "json_schema"
+    },
+    {
+      "id": "json-02",
+      "category": "json_extraction",
+      "title": "Normalize a GPU inventory blurb",
+      "grader_type": "json_schema"
+    },
+    {
+      "id": "json-03",
+      "category": "json_extraction",
+      "title": "Extract CVE advisory fields",
+      "grader_type": "json_schema"
+    },
+    {
+      "id": "json-04",
+      "category": "json_extraction",
+      "title": "Parse a change-window request",
+      "grader_type": "json_schema"
+    },
+    {
+      "id": "json-05",
+      "category": "json_extraction",
+      "title": "Summarize a short error burst",
+      "grader_type": "json_schema"
+    },
+    {
+      "id": "logic-01",
+      "category": "logic_reasoning",
+      "title": "99.9% monthly downtime budget",
+      "grader_type": "final_answer"
+    },
+    {
+      "id": "logic-02",
+      "category": "logic_reasoning",
+      "title": "Usable hosts in a /27",
+      "grader_type": "final_answer"
+    },
+    {
+      "id": "logic-03",
+      "category": "logic_reasoning",
+      "title": "Pick the valid backup window",
+      "grader_type": "final_answer"
+    },
+    {
+      "id": "logic-04",
+      "category": "logic_reasoning",
+      "title": "Isolate the failing layer",
+      "grader_type": "final_answer"
+    },
+    {
+      "id": "logic-05",
+      "category": "logic_reasoning",
+      "title": "Valid deploy order",
+      "grader_type": "final_answer"
+    }
+  ],
+  "category_labels": {
+    "it_troubleshooting": "IT Troubleshooting",
+    "coding": "Python/Bash Coding",
+    "json_extraction": "Structured JSON Extraction",
+    "logic_reasoning": "Logic/Reasoning"
+  },
+  "results": [
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "it-01",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Kernel-Power Event ID 41 under GPU load",
+      "response": "Kernel-Power Event ID 41 with BugcheckCode 0 usually means the machine lost power or locked up before Windows could write a dump. Under GPU load the likely causes are an undersized or failing power supply, GPU/CPU thermal shutdown, or a crashing NVIDIA graphics driver. First steps: check Event Viewer and Reliability Monitor around the reboot, log temperatures and power with HWiNFO or GPU-Z during a render, then reseat power cables and test with a known-good PSU if clocks drop or the 12V rail sags.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed_groups": [],
+        "min_groups": 4,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0844,
+      "total_latency_s": 0.9887,
+      "prompt_tokens": 58,
+      "completion_tokens": 109,
+      "tokens_per_second": 120.53,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "it-02",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "IP works, hostnames fail",
+      "response": "This is a DNS / name resolution failure. IP connectivity works, so the resolver is the problem. Run nslookup google.com, Resolve-DnsName google.com, and ipconfig /all to see which DNS servers are configured, then ipconfig /flushdns and retry.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0798,
+      "total_latency_s": 0.483,
+      "prompt_tokens": 42,
+      "completion_tokens": 48,
+      "tokens_per_second": 119.05,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "it-03",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Disk writes fail while df -h looks fine",
+      "response": "The disk is probably full of large files even if df -h looks odd. Run du -xh / | sort -h and delete old logs.",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "matched_groups": [],
+        "missed_groups": [
+          0,
+          1
+        ],
+        "min_groups": 2,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.103,
+      "total_latency_s": 0.3859,
+      "prompt_tokens": 42,
+      "completion_tokens": 32,
+      "tokens_per_second": 113.11,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "it-04",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Docker container exits immediately",
+      "response": "Run docker ps -a to see the exited container, docker logs <id> for stdout/stderr, and docker inspect <id> for the exit code and command. Exit 0 often means the entrypoint or main process finished immediately, or the container was started with a command that is not a long-running service.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0993,
+      "total_latency_s": 0.6319,
+      "prompt_tokens": 39,
+      "completion_tokens": 64,
+      "tokens_per_second": 120.16,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "it-05",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "VPN connected, internal host unreachable",
+      "response": "Likely causes: split tunnel or a missing route to the corporate LAN, or a firewall/ACL blocking 10.20.30.40 after the tunnel comes up. Inspect routes with route print (or Get-NetRoute) and confirm a route for the internal subnet exists via the VPN.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.084,
+      "total_latency_s": 0.5118,
+      "prompt_tokens": 46,
+      "completion_tokens": 53,
+      "tokens_per_second": 123.92,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "code-01",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Parse an auth log line",
+      "response": "```python\ndef parse_auth_line(line: str) -> dict:\n    parts = line.split()\n    if len(parts) < 6:\n        return {}\n    timestamp = parts[0]\n    fields = {}\n    for part in parts[1:]:\n        if \"=\" not in part:\n            return {}\n        key, value = part.split(\"=\", 1)\n        fields[key] = value\n    required = [\"host\", \"user\", \"action\", \"status\", \"ip\"]\n    if any(key not in fields for key in required):\n        return {}\n    return {\n        \"timestamp\": timestamp,\n        \"host\": fields[\"host\"],\n        \"user\": fields[\"user\"],\n        \"action\": fields[\"action\"],\n        \"status\": fields[\"status\"],\n        \"ip\": fields[\"ip\"],\n    }\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": {
+              "timestamp": "2026-03-12T14:22:01Z",
+              "host": "web-01",
+              "user": "alice",
+              "action": "login",
+              "status": "fail",
+              "ip": "203.0.113.9"
+            },
+            "expected": {
+              "timestamp": "2026-03-12T14:22:01Z",
+              "host": "web-01",
+              "user": "alice",
+              "action": "login",
+              "status": "fail",
+              "ip": "203.0.113.9"
+            }
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": {},
+            "expected": {}
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": {
+              "timestamp": "2026-04-01T00:00:00Z",
+              "host": "db-02",
+              "user": "bob",
+              "action": "logout",
+              "status": "ok",
+              "ip": "198.51.100.7"
+            },
+            "expected": {
+              "timestamp": "2026-04-01T00:00:00Z",
+              "host": "db-02",
+              "user": "bob",
+              "action": "logout",
+              "status": "ok",
+              "ip": "198.51.100.7"
+            }
+          }
+        ],
+        "passed_count": 3
+      },
+      "ttft_s": 0.0845,
+      "total_latency_s": 0.9093,
+      "prompt_tokens": 62,
+      "completion_tokens": 96,
+      "tokens_per_second": 116.4,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "code-02",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find duplicate IP addresses",
+      "response": "```python\ndef duplicate_ips(ips: list[str]) -> list[str]:\n    counts = {}\n    for ip in ips:\n        counts[ip] = counts.get(ip, 0) + 1\n    return sorted(ip for ip, count in counts.items() if count > 1)\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ],
+            "expected": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ]
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": [],
+            "expected": []
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": [
+              "8.8.8.8"
+            ],
+            "expected": [
+              "8.8.8.8"
+            ]
+          }
+        ],
+        "passed_count": 3
+      },
+      "ttft_s": 0.092,
+      "total_latency_s": 0.4243,
+      "prompt_tokens": 43,
+      "completion_tokens": 40,
+      "tokens_per_second": 120.39,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "code-03",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Count ERROR lines in a log",
+      "response": "```bash\ngrep -c ERROR /var/log/app.log\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_patterns": [
+          "/var/log/app\\.log",
+          "(grep\\s+(-c|--count).*ERROR|grep\\s+.*ERROR.*\\|\\s*wc\\s+-l|awk\\s+.*ERROR)"
+        ],
+        "missed_patterns": []
+      },
+      "ttft_s": 0.078,
+      "total_latency_s": 0.1461,
+      "prompt_tokens": 43,
+      "completion_tokens": 8,
+      "tokens_per_second": 117.48,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "code-04",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Redact API-style secrets",
+      "response": "```python\ndef redact_secrets(text: str) -> str:\n    return text.replace(\"sk-\", \"sk-***\")\n```",
+      "error": null,
+      "score": 0.25,
+      "passed": false,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": false,
+            "got": "token sk-***abcd1234 used",
+            "expected": "token sk-*** used"
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": "no secrets here",
+            "expected": "no secrets here"
+          },
+          {
+            "index": 2,
+            "ok": false,
+            "got": "sk-***ABCDEFGH and sk-***1234567890",
+            "expected": "sk-*** and sk-***"
+          },
+          {
+            "index": 3,
+            "ok": false,
+            "got": "short sk-***abc stays",
+            "expected": "short sk-abc stays"
+          }
+        ],
+        "passed_count": 1
+      },
+      "ttft_s": 0.1091,
+      "total_latency_s": 0.219,
+      "prompt_tokens": 49,
+      "completion_tokens": 13,
+      "tokens_per_second": 118.29,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "code-05",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find the PID listening on port 8080",
+      "response": "```bash\nss -lptn 'sport = :8080' | awk 'NR>1 {print $NF}'\n# alternatively: lsof -t -iTCP:8080 -sTCP:LISTEN\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_patterns": [
+          "8080",
+          "(\\bss\\b|\\blsof\\b)",
+          "(pid|PID|-t|-p)"
+        ],
+        "missed_patterns": []
+      },
+      "ttft_s": 0.0745,
+      "total_latency_s": 0.2695,
+      "prompt_tokens": 38,
+      "completion_tokens": 23,
+      "tokens_per_second": 117.96,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "json-01",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract an incident ticket from email",
+      "response": "{\"ticket_id\":\"INC-20481\",\"severity\":\"high\",\"affected_host\":\"payroll-app-02\",\"summary\":\"payroll-app-02 returns HTTP 500 on /export\",\"reported_by\":\"Priya Shah\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "ticket_id equals 'INC-20481'"
+          },
+          {
+            "ok": true,
+            "message": "severity equals 'high'"
+          },
+          {
+            "ok": true,
+            "message": "affected_host equals 'payroll-app-02'"
+          },
+          {
+            "ok": true,
+            "message": "reported_by contains 'Priya'"
+          },
+          {
+            "ok": true,
+            "message": "summary contains '500'"
+          }
+        ]
+      },
+      "ttft_s": 0.0991,
+      "total_latency_s": 0.1782,
+      "prompt_tokens": 81,
+      "completion_tokens": 9,
+      "tokens_per_second": 113.81,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "json-02",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Normalize a GPU inventory blurb",
+      "response": "[{\"name\":\"NVIDIA GeForce RTX 5080\",\"vram_gb\":16,\"driver\":\"572.16\"},{\"name\":\"NVIDIA GeForce RTX 4070\",\"vram_gb\":12,\"driver\":\"566.03\"}]",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "$ contains matching object {'name_contains': '5080', 'vram_gb': 16, 'driver': '572.16'}"
+          },
+          {
+            "ok": true,
+            "message": "$ contains matching object {'name_contains': '4070', 'vram_gb': 12, 'driver': '566.03'}"
+          }
+        ]
+      },
+      "ttft_s": 0.1031,
+      "total_latency_s": 0.1775,
+      "prompt_tokens": 65,
+      "completion_tokens": 9,
+      "tokens_per_second": 120.92,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "json-03",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract CVE advisory fields",
+      "response": "{\"cve_id\":\"CVE-2024-3094\",\"cvss\":10.0,\"product\":\"xz/liblzma\",\"fixed_version\":\"5.6.2\",\"exploited\":true}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "cve_id equals 'CVE-2024-3094'"
+          },
+          {
+            "ok": true,
+            "message": "cvss equals 10.0"
+          },
+          {
+            "ok": true,
+            "message": "product contains 'xz'"
+          },
+          {
+            "ok": true,
+            "message": "fixed_version equals '5.6.2'"
+          },
+          {
+            "ok": true,
+            "message": "exploited equals True"
+          }
+        ]
+      },
+      "ttft_s": 0.1117,
+      "total_latency_s": 0.12,
+      "prompt_tokens": 53,
+      "completion_tokens": 1,
+      "tokens_per_second": 120.55,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "json-04",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Parse a change-window request",
+      "response": "{\"change_id\":\"CHG-7781\",\"window_start\":\"2026-04-11T01:00:00Z\",\"window_end\":\"2026-04-11T03:30:00Z\",\"systems\":[\"dc-01\",\"dc-02\",\"vpn-gw-01\"],\"rollback_owner\":\"Marcus Lee\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "change_id equals 'CHG-7781'"
+          },
+          {
+            "ok": true,
+            "message": "window_start contains '01:00'"
+          },
+          {
+            "ok": true,
+            "message": "window_end contains '03:30'"
+          },
+          {
+            "ok": true,
+            "message": "systems contains all required items"
+          },
+          {
+            "ok": true,
+            "message": "rollback_owner contains 'Marcus'"
+          }
+        ]
+      },
+      "ttft_s": 0.0946,
+      "total_latency_s": 0.1208,
+      "prompt_tokens": 64,
+      "completion_tokens": 3,
+      "tokens_per_second": 114.69,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "json-05",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Summarize a short error burst",
+      "response": "{\"error_count\":3,\"first_error\":\"db timeout\",\"last_error\":\"connection reset\",\"hosts\":[\"api-01\",\"api-03\"]}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "error_count equals 3"
+          },
+          {
+            "ok": true,
+            "message": "first_error contains 'timeout'"
+          },
+          {
+            "ok": true,
+            "message": "last_error contains 'reset'"
+          },
+          {
+            "ok": true,
+            "message": "hosts contains all required items"
+          },
+          {
+            "ok": true,
+            "message": "hosts excludes 'api-02'"
+          }
+        ]
+      },
+      "ttft_s": 0.0962,
+      "total_latency_s": 0.1285,
+      "prompt_tokens": 58,
+      "completion_tokens": 4,
+      "tokens_per_second": 123.85,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "logic-01",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "99.9% monthly downtime budget",
+      "response": "99.9% of 30 days is about an hour.\nANSWER: 60",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "extracted": "60",
+        "normalized": "60",
+        "accepted": [
+          "43.2",
+          "43.20",
+          "43.2",
+          "43.20"
+        ]
+      },
+      "ttft_s": 0.0948,
+      "total_latency_s": 0.2049,
+      "prompt_tokens": 35,
+      "completion_tokens": 13,
+      "tokens_per_second": 118.17,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "logic-02",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Usable hosts in a /27",
+      "response": "A /27 has 32 addresses, minus network and broadcast.\nANSWER: 30",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "30",
+        "normalized": "30",
+        "accepted": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      "ttft_s": 0.0932,
+      "total_latency_s": 0.2176,
+      "prompt_tokens": 29,
+      "completion_tokens": 14,
+      "tokens_per_second": 112.55,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "logic-03",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Pick the valid backup window",
+      "response": "B starts at 01:00, ends at 02:00, and misses the snapshot.\nANSWER: B",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "B",
+        "normalized": "b",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.0949,
+      "total_latency_s": 0.2326,
+      "prompt_tokens": 73,
+      "completion_tokens": 17,
+      "tokens_per_second": 123.44,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "logic-04",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Isolate the failing layer",
+      "response": "TCP works and curl -k succeeds, so the certificate hostname is wrong.\nANSWER: B",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "B",
+        "normalized": "b",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.1108,
+      "total_latency_s": 0.2622,
+      "prompt_tokens": 78,
+      "completion_tokens": 18,
+      "tokens_per_second": 118.92,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "llama3.1:8b",
+      "prompt_id": "logic-05",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Valid deploy order",
+      "response": "Migration, then API, then frontend, then cache flush, then announce.\nANSWER: C",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "C",
+        "normalized": "c",
+        "accepted": [
+          "c",
+          "c",
+          "c"
+        ]
+      },
+      "ttft_s": 0.1011,
+      "total_latency_s": 0.2347,
+      "prompt_tokens": 129,
+      "completion_tokens": 16,
+      "tokens_per_second": 119.74,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "it-01",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Kernel-Power Event ID 41 under GPU load",
+      "response": "Kernel-Power Event ID 41 with BugcheckCode 0 usually means the machine lost power or locked up before Windows could write a dump. Under GPU load the likely causes are an undersized or failing power supply, GPU/CPU thermal shutdown, or a crashing NVIDIA graphics driver. First steps: check Event Viewer and Reliability Monitor around the reboot, log temperatures and power with HWiNFO or GPU-Z during a render, then reseat power cables and test with a known-good PSU if clocks drop or the 12V rail sags.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed_groups": [],
+        "min_groups": 4,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1473,
+      "total_latency_s": 1.8091,
+      "prompt_tokens": 58,
+      "completion_tokens": 109,
+      "tokens_per_second": 65.59,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "it-02",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "IP works, hostnames fail",
+      "response": "This is a DNS / name resolution failure. IP connectivity works, so the resolver is the problem. Run nslookup google.com, Resolve-DnsName google.com, and ipconfig /all to see which DNS servers are configured, then ipconfig /flushdns and retry.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1551,
+      "total_latency_s": 0.9944,
+      "prompt_tokens": 42,
+      "completion_tokens": 48,
+      "tokens_per_second": 57.19,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "it-03",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Disk writes fail while df -h looks fine",
+      "response": "The filesystem is probably out of inodes, not out of disk blocks. Confirm with df -i /. If IUse% is 100%, delete unused small files or directories with huge file counts.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1
+        ],
+        "missed_groups": [],
+        "min_groups": 2,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1483,
+      "total_latency_s": 0.846,
+      "prompt_tokens": 42,
+      "completion_tokens": 40,
+      "tokens_per_second": 57.33,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "it-04",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Docker container exits immediately",
+      "response": "Run docker ps -a to see the exited container, docker logs <id> for stdout/stderr, and docker inspect <id> for the exit code and command. Exit 0 often means the entrypoint or main process finished immediately, or the container was started with a command that is not a long-running service.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1601,
+      "total_latency_s": 1.1909,
+      "prompt_tokens": 39,
+      "completion_tokens": 64,
+      "tokens_per_second": 62.08,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "it-05",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "VPN connected, internal host unreachable",
+      "response": "Likely causes: split tunnel or a missing route to the corporate LAN, or a firewall/ACL blocking 10.20.30.40 after the tunnel comes up. Inspect routes with route print (or Get-NetRoute) and confirm a route for the internal subnet exists via the VPN.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1565,
+      "total_latency_s": 1.0127,
+      "prompt_tokens": 46,
+      "completion_tokens": 53,
+      "tokens_per_second": 61.9,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "code-01",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Parse an auth log line",
+      "response": "```python\ndef parse_auth_line(line: str) -> dict:\n    parts = line.split()\n    if len(parts) < 6:\n        return {}\n    timestamp = parts[0]\n    fields = {}\n    for part in parts[1:]:\n        if \"=\" not in part:\n            return {}\n        key, value = part.split(\"=\", 1)\n        fields[key] = value\n    required = [\"host\", \"user\", \"action\", \"status\", \"ip\"]\n    if any(key not in fields for key in required):\n        return {}\n    return {\n        \"timestamp\": timestamp,\n        \"host\": fields[\"host\"],\n        \"user\": fields[\"user\"],\n        \"action\": fields[\"action\"],\n        \"status\": fields[\"status\"],\n        \"ip\": fields[\"ip\"],\n    }\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": {
+              "timestamp": "2026-03-12T14:22:01Z",
+              "host": "web-01",
+              "user": "alice",
+              "action": "login",
+              "status": "fail",
+              "ip": "203.0.113.9"
+            },
+            "expected": {
+              "timestamp": "2026-03-12T14:22:01Z",
+              "host": "web-01",
+              "user": "alice",
+              "action": "login",
+              "status": "fail",
+              "ip": "203.0.113.9"
+            }
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": {},
+            "expected": {}
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": {
+              "timestamp": "2026-04-01T00:00:00Z",
+              "host": "db-02",
+              "user": "bob",
+              "action": "logout",
+              "status": "ok",
+              "ip": "198.51.100.7"
+            },
+            "expected": {
+              "timestamp": "2026-04-01T00:00:00Z",
+              "host": "db-02",
+              "user": "bob",
+              "action": "logout",
+              "status": "ok",
+              "ip": "198.51.100.7"
+            }
+          }
+        ],
+        "passed_count": 3
+      },
+      "ttft_s": 0.1546,
+      "total_latency_s": 1.6709,
+      "prompt_tokens": 62,
+      "completion_tokens": 96,
+      "tokens_per_second": 63.31,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "code-02",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find duplicate IP addresses",
+      "response": "```python\ndef duplicate_ips(ips: list[str]) -> list[str]:\n    counts = {}\n    for ip in ips:\n        counts[ip] = counts.get(ip, 0) + 1\n    return sorted(ip for ip, count in counts.items() if count > 1)\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ],
+            "expected": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ]
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": [],
+            "expected": []
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": [
+              "8.8.8.8"
+            ],
+            "expected": [
+              "8.8.8.8"
+            ]
+          }
+        ],
+        "passed_count": 3
+      },
+      "ttft_s": 0.1474,
+      "total_latency_s": 0.7384,
+      "prompt_tokens": 43,
+      "completion_tokens": 40,
+      "tokens_per_second": 67.69,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "code-03",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Count ERROR lines in a log",
+      "response": "```bash\ngrep ERROR /var/log/app.log | wc -l\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_patterns": [
+          "/var/log/app\\.log",
+          "(grep\\s+(-c|--count).*ERROR|grep\\s+.*ERROR.*\\|\\s*wc\\s+-l|awk\\s+.*ERROR)"
+        ],
+        "missed_patterns": []
+      },
+      "ttft_s": 0.161,
+      "total_latency_s": 0.3215,
+      "prompt_tokens": 43,
+      "completion_tokens": 10,
+      "tokens_per_second": 62.32,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "code-04",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Redact API-style secrets",
+      "response": "```python\nimport re\n\ndef redact_secrets(text: str) -> str:\n    return re.sub(r\"sk-[A-Za-z0-9]{8,}\", \"sk-***\", text)\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": "token sk-*** used",
+            "expected": "token sk-*** used"
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": "no secrets here",
+            "expected": "no secrets here"
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": "sk-*** and sk-***",
+            "expected": "sk-*** and sk-***"
+          },
+          {
+            "index": 3,
+            "ok": true,
+            "got": "short sk-abc stays",
+            "expected": "short sk-abc stays"
+          }
+        ],
+        "passed_count": 4
+      },
+      "ttft_s": 0.1595,
+      "total_latency_s": 0.4411,
+      "prompt_tokens": 49,
+      "completion_tokens": 17,
+      "tokens_per_second": 60.38,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "code-05",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find the PID listening on port 8080",
+      "response": "```bash\nss -lptn 'sport = :8080' | awk 'NR>1 {print $NF}'\n# alternatively: lsof -t -iTCP:8080 -sTCP:LISTEN\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_patterns": [
+          "8080",
+          "(\\bss\\b|\\blsof\\b)",
+          "(pid|PID|-t|-p)"
+        ],
+        "missed_patterns": []
+      },
+      "ttft_s": 0.1556,
+      "total_latency_s": 0.5395,
+      "prompt_tokens": 38,
+      "completion_tokens": 23,
+      "tokens_per_second": 59.91,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "json-01",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract an incident ticket from email",
+      "response": "{\"ticket_id\":\"INC-20481\",\"severity\":\"high\",\"affected_host\":\"payroll-app-02\",\"summary\":\"payroll-app-02 returns HTTP 500 on /export\",\"reported_by\":\"Priya Shah\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "ticket_id equals 'INC-20481'"
+          },
+          {
+            "ok": true,
+            "message": "severity equals 'high'"
+          },
+          {
+            "ok": true,
+            "message": "affected_host equals 'payroll-app-02'"
+          },
+          {
+            "ok": true,
+            "message": "reported_by contains 'Priya'"
+          },
+          {
+            "ok": true,
+            "message": "summary contains '500'"
+          }
+        ]
+      },
+      "ttft_s": 0.1397,
+      "total_latency_s": 0.2773,
+      "prompt_tokens": 81,
+      "completion_tokens": 9,
+      "tokens_per_second": 65.41,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "json-02",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Normalize a GPU inventory blurb",
+      "response": "[{\"name\":\"NVIDIA GeForce RTX 5080\",\"vram_gb\":16,\"driver\":\"572.16\"},{\"name\":\"NVIDIA GeForce RTX 4070\",\"vram_gb\":12,\"driver\":\"566.03\"}]",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "$ contains matching object {'name_contains': '5080', 'vram_gb': 16, 'driver': '572.16'}"
+          },
+          {
+            "ok": true,
+            "message": "$ contains matching object {'name_contains': '4070', 'vram_gb': 12, 'driver': '566.03'}"
+          }
+        ]
+      },
+      "ttft_s": 0.1332,
+      "total_latency_s": 0.2785,
+      "prompt_tokens": 65,
+      "completion_tokens": 9,
+      "tokens_per_second": 61.96,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "json-03",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract CVE advisory fields",
+      "response": "{\"cve_id\":\"CVE-2024-3094\",\"cvss\":10.0,\"product\":\"xz/liblzma\",\"fixed_version\":\"5.6.2\",\"exploited\":true}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "cve_id equals 'CVE-2024-3094'"
+          },
+          {
+            "ok": true,
+            "message": "cvss equals 10.0"
+          },
+          {
+            "ok": true,
+            "message": "product contains 'xz'"
+          },
+          {
+            "ok": true,
+            "message": "fixed_version equals '5.6.2'"
+          },
+          {
+            "ok": true,
+            "message": "exploited equals True"
+          }
+        ]
+      },
+      "ttft_s": 0.1531,
+      "total_latency_s": 0.1697,
+      "prompt_tokens": 53,
+      "completion_tokens": 1,
+      "tokens_per_second": 60.28,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "json-04",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Parse a change-window request",
+      "response": "{\"change_id\":\"CHG-7781\",\"window_start\":\"2026-04-11T01:00:00Z\",\"window_end\":\"2026-04-11T03:30:00Z\",\"systems\":[\"dc-01\",\"dc-02\",\"vpn-gw-01\"],\"rollback_owner\":\"Marcus Lee\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "change_id equals 'CHG-7781'"
+          },
+          {
+            "ok": true,
+            "message": "window_start contains '01:00'"
+          },
+          {
+            "ok": true,
+            "message": "window_end contains '03:30'"
+          },
+          {
+            "ok": true,
+            "message": "systems contains all required items"
+          },
+          {
+            "ok": true,
+            "message": "rollback_owner contains 'Marcus'"
+          }
+        ]
+      },
+      "ttft_s": 0.1603,
+      "total_latency_s": 0.2136,
+      "prompt_tokens": 64,
+      "completion_tokens": 3,
+      "tokens_per_second": 56.31,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "json-05",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Summarize a short error burst",
+      "response": "{\"error_count\":3,\"first_error\":\"db timeout\",\"last_error\":\"connection reset\",\"hosts\":[\"api-01\",\"api-03\"]}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "error_count equals 3"
+          },
+          {
+            "ok": true,
+            "message": "first_error contains 'timeout'"
+          },
+          {
+            "ok": true,
+            "message": "last_error contains 'reset'"
+          },
+          {
+            "ok": true,
+            "message": "hosts contains all required items"
+          },
+          {
+            "ok": true,
+            "message": "hosts excludes 'api-02'"
+          }
+        ]
+      },
+      "ttft_s": 0.1624,
+      "total_latency_s": 0.2236,
+      "prompt_tokens": 58,
+      "completion_tokens": 4,
+      "tokens_per_second": 65.34,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "logic-01",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "99.9% monthly downtime budget",
+      "response": "A 30-day month has 43200 minutes. 0.1% of that is 43.2 minutes.\nANSWER: 43.2",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "43.2",
+        "normalized": "43.2",
+        "accepted": [
+          "43.2",
+          "43.20",
+          "43.2",
+          "43.20"
+        ]
+      },
+      "ttft_s": 0.1336,
+      "total_latency_s": 0.4156,
+      "prompt_tokens": 35,
+      "completion_tokens": 18,
+      "tokens_per_second": 63.82,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "logic-02",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Usable hosts in a /27",
+      "response": "A /27 has 32 addresses, minus network and broadcast.\nANSWER: 30",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "30",
+        "normalized": "30",
+        "accepted": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      "ttft_s": 0.162,
+      "total_latency_s": 0.4095,
+      "prompt_tokens": 29,
+      "completion_tokens": 14,
+      "tokens_per_second": 56.55,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "logic-03",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Pick the valid backup window",
+      "response": "B starts at 01:00, ends at 02:00, and misses the snapshot.\nANSWER: B",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "B",
+        "normalized": "b",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.1287,
+      "total_latency_s": 0.3806,
+      "prompt_tokens": 73,
+      "completion_tokens": 17,
+      "tokens_per_second": 67.48,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "logic-04",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Isolate the failing layer",
+      "response": "TCP works and curl -k succeeds, so the certificate hostname is wrong.\nANSWER: B",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "B",
+        "normalized": "b",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.13,
+      "total_latency_s": 0.4099,
+      "prompt_tokens": 78,
+      "completion_tokens": 18,
+      "tokens_per_second": 64.31,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "qwen2.5:14b",
+      "prompt_id": "logic-05",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Valid deploy order",
+      "response": "Migration, then API, then frontend, then cache flush, then announce.\nANSWER: C",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "C",
+        "normalized": "c",
+        "accepted": [
+          "c",
+          "c",
+          "c"
+        ]
+      },
+      "ttft_s": 0.1416,
+      "total_latency_s": 0.3865,
+      "prompt_tokens": 129,
+      "completion_tokens": 16,
+      "tokens_per_second": 65.33,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "it-01",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Kernel-Power Event ID 41 under GPU load",
+      "response": "The PC crashed. Update Windows and reinstall the GPU drivers, then watch Task Manager.",
+      "error": null,
+      "score": 0.2,
+      "passed": false,
+      "grade_details": {
+        "matched_groups": [
+          3
+        ],
+        "missed_groups": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "min_groups": 4,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0976,
+      "total_latency_s": 0.2304,
+      "prompt_tokens": 58,
+      "completion_tokens": 18,
+      "tokens_per_second": 135.46,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "it-02",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "IP works, hostnames fail",
+      "response": "This is a DNS / name resolution failure. IP connectivity works, so the resolver is the problem. Run nslookup google.com, Resolve-DnsName google.com, and ipconfig /all to see which DNS servers are configured, then ipconfig /flushdns and retry.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0816,
+      "total_latency_s": 0.4303,
+      "prompt_tokens": 42,
+      "completion_tokens": 48,
+      "tokens_per_second": 137.66,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "it-03",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Disk writes fail while df -h looks fine",
+      "response": "The filesystem is probably out of inodes, not out of disk blocks. Confirm with df -i /. If IUse% is 100%, delete unused small files or directories with huge file counts.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1
+        ],
+        "missed_groups": [],
+        "min_groups": 2,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.076,
+      "total_latency_s": 0.3659,
+      "prompt_tokens": 42,
+      "completion_tokens": 40,
+      "tokens_per_second": 137.99,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "it-04",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Docker container exits immediately",
+      "response": "Run docker ps -a to see the exited container, docker logs <id> for stdout/stderr, and docker inspect <id> for the exit code and command. Exit 0 often means the entrypoint or main process finished immediately, or the container was started with a command that is not a long-running service.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0703,
+      "total_latency_s": 0.5641,
+      "prompt_tokens": 39,
+      "completion_tokens": 64,
+      "tokens_per_second": 129.59,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "it-05",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "VPN connected, internal host unreachable",
+      "response": "The VPN password may have expired. Reconnect the client and try the website again.",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "matched_groups": [],
+        "missed_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0893,
+      "total_latency_s": 0.2295,
+      "prompt_tokens": 46,
+      "completion_tokens": 18,
+      "tokens_per_second": 128.44,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "code-01",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Parse an auth log line",
+      "response": "```python\ndef parse_auth_line(line: str) -> dict:\n    return {\"line\": line}\n```",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": false,
+            "got": {
+              "line": "2026-03-12T14:22:01Z host=web-01 user=alice action=login status=fail ip=203.0.113.9"
+            },
+            "expected": {
+              "timestamp": "2026-03-12T14:22:01Z",
+              "host": "web-01",
+              "user": "alice",
+              "action": "login",
+              "status": "fail",
+              "ip": "203.0.113.9"
+            }
+          },
+          {
+            "index": 1,
+            "ok": false,
+            "got": {
+              "line": "2026-03-12T14:22:01Z host=web-01 user=alice action=login status=fail"
+            },
+            "expected": {}
+          },
+          {
+            "index": 2,
+            "ok": false,
+            "got": {
+              "line": "2026-04-01T00:00:00Z host=db-02 user=bob action=logout status=ok ip=198.51.100.7"
+            },
+            "expected": {
+              "timestamp": "2026-04-01T00:00:00Z",
+              "host": "db-02",
+              "user": "bob",
+              "action": "logout",
+              "status": "ok",
+              "ip": "198.51.100.7"
+            }
+          }
+        ],
+        "passed_count": 0
+      },
+      "ttft_s": 0.0928,
+      "total_latency_s": 0.1922,
+      "prompt_tokens": 62,
+      "completion_tokens": 13,
+      "tokens_per_second": 130.83,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "code-02",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find duplicate IP addresses",
+      "response": "```python\ndef duplicate_ips(ips: list[str]) -> list[str]:\n    counts = {}\n    for ip in ips:\n        counts[ip] = counts.get(ip, 0) + 1\n    return sorted(ip for ip, count in counts.items() if count > 1)\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ],
+            "expected": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ]
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": [],
+            "expected": []
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": [
+              "8.8.8.8"
+            ],
+            "expected": [
+              "8.8.8.8"
+            ]
+          }
+        ],
+        "passed_count": 3
+      },
+      "ttft_s": 0.0796,
+      "total_latency_s": 0.3708,
+      "prompt_tokens": 43,
+      "completion_tokens": 40,
+      "tokens_per_second": 137.39,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "code-03",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Count ERROR lines in a log",
+      "response": "```bash\ngrep error /var/log/app.log\n```",
+      "error": null,
+      "score": 0.5,
+      "passed": false,
+      "grade_details": {
+        "matched_patterns": [
+          "/var/log/app\\.log"
+        ],
+        "missed_patterns": [
+          "(grep\\s+(-c|--count).*ERROR|grep\\s+.*ERROR.*\\|\\s*wc\\s+-l|awk\\s+.*ERROR)"
+        ]
+      },
+      "ttft_s": 0.0807,
+      "total_latency_s": 0.1261,
+      "prompt_tokens": 43,
+      "completion_tokens": 6,
+      "tokens_per_second": 132.3,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "code-04",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Redact API-style secrets",
+      "response": "```python\nimport re\n\ndef redact_secrets(text: str) -> str:\n    return re.sub(r\"sk-[A-Za-z0-9]{8,}\", \"sk-***\", text)\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": "token sk-*** used",
+            "expected": "token sk-*** used"
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": "no secrets here",
+            "expected": "no secrets here"
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": "sk-*** and sk-***",
+            "expected": "sk-*** and sk-***"
+          },
+          {
+            "index": 3,
+            "ok": true,
+            "got": "short sk-abc stays",
+            "expected": "short sk-abc stays"
+          }
+        ],
+        "passed_count": 4
+      },
+      "ttft_s": 0.098,
+      "total_latency_s": 0.2258,
+      "prompt_tokens": 49,
+      "completion_tokens": 17,
+      "tokens_per_second": 132.96,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "code-05",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find the PID listening on port 8080",
+      "response": "```bash\nss -lptn 'sport = :8080' | awk 'NR>1 {print $NF}'\n# alternatively: lsof -t -iTCP:8080 -sTCP:LISTEN\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_patterns": [
+          "8080",
+          "(\\bss\\b|\\blsof\\b)",
+          "(pid|PID|-t|-p)"
+        ],
+        "missed_patterns": []
+      },
+      "ttft_s": 0.0896,
+      "total_latency_s": 0.2592,
+      "prompt_tokens": 38,
+      "completion_tokens": 23,
+      "tokens_per_second": 135.63,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "json-01",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract an incident ticket from email",
+      "response": "{\"ticket_id\":\"INC-20481\",\"severity\":\"high\",\"affected_host\":\"payroll-app-02\",\"summary\":\"payroll-app-02 returns HTTP 500 on /export\",\"reported_by\":\"Priya Shah\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "ticket_id equals 'INC-20481'"
+          },
+          {
+            "ok": true,
+            "message": "severity equals 'high'"
+          },
+          {
+            "ok": true,
+            "message": "affected_host equals 'payroll-app-02'"
+          },
+          {
+            "ok": true,
+            "message": "reported_by contains 'Priya'"
+          },
+          {
+            "ok": true,
+            "message": "summary contains '500'"
+          }
+        ]
+      },
+      "ttft_s": 0.0999,
+      "total_latency_s": 0.1704,
+      "prompt_tokens": 81,
+      "completion_tokens": 9,
+      "tokens_per_second": 127.63,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "json-02",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Normalize a GPU inventory blurb",
+      "response": "{\"gpu\":\"RTX 5080\"}",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "schema_ok": false,
+        "schema_errors": [
+          "$: expected array, got dict"
+        ],
+        "checks": [
+          {
+            "ok": false,
+            "message": "$ is not an array"
+          },
+          {
+            "ok": false,
+            "message": "$ is not an array"
+          }
+        ]
+      },
+      "ttft_s": 0.0623,
+      "total_latency_s": 0.0846,
+      "prompt_tokens": 65,
+      "completion_tokens": 3,
+      "tokens_per_second": 134.8,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "json-03",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract CVE advisory fields",
+      "response": "{\"cve_id\":\"CVE-2024-3094\",\"cvss\":10.0,\"product\":\"xz/liblzma\",\"fixed_version\":\"5.6.2\",\"exploited\":true}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "cve_id equals 'CVE-2024-3094'"
+          },
+          {
+            "ok": true,
+            "message": "cvss equals 10.0"
+          },
+          {
+            "ok": true,
+            "message": "product contains 'xz'"
+          },
+          {
+            "ok": true,
+            "message": "fixed_version equals '5.6.2'"
+          },
+          {
+            "ok": true,
+            "message": "exploited equals True"
+          }
+        ]
+      },
+      "ttft_s": 0.0961,
+      "total_latency_s": 0.1037,
+      "prompt_tokens": 53,
+      "completion_tokens": 1,
+      "tokens_per_second": 131.44,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "json-04",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Parse a change-window request",
+      "response": "{\"change_id\":\"CHG-7781\",\"window_start\":\"2026-04-11T01:00:00Z\",\"window_end\":\"2026-04-11T03:30:00Z\",\"systems\":[\"dc-01\",\"dc-02\",\"vpn-gw-01\"],\"rollback_owner\":\"Marcus Lee\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "change_id equals 'CHG-7781'"
+          },
+          {
+            "ok": true,
+            "message": "window_start contains '01:00'"
+          },
+          {
+            "ok": true,
+            "message": "window_end contains '03:30'"
+          },
+          {
+            "ok": true,
+            "message": "systems contains all required items"
+          },
+          {
+            "ok": true,
+            "message": "rollback_owner contains 'Marcus'"
+          }
+        ]
+      },
+      "ttft_s": 0.0854,
+      "total_latency_s": 0.1075,
+      "prompt_tokens": 64,
+      "completion_tokens": 3,
+      "tokens_per_second": 136.24,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "json-05",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Summarize a short error burst",
+      "response": "{\"error_count\":4,\"first_error\":\"db timeout\",\"last_error\":\"connection reset\",\"hosts\":[\"api-01\",\"api-02\",\"api-03\"]}",
+      "error": null,
+      "score": 0.76,
+      "passed": false,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": false,
+            "message": "error_count=4 != 3"
+          },
+          {
+            "ok": true,
+            "message": "first_error contains 'timeout'"
+          },
+          {
+            "ok": true,
+            "message": "last_error contains 'reset'"
+          },
+          {
+            "ok": true,
+            "message": "hosts contains all required items"
+          },
+          {
+            "ok": false,
+            "message": "hosts unexpectedly contains 'api-02'"
+          }
+        ]
+      },
+      "ttft_s": 0.0862,
+      "total_latency_s": 0.1154,
+      "prompt_tokens": 58,
+      "completion_tokens": 4,
+      "tokens_per_second": 136.78,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "logic-01",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "99.9% monthly downtime budget",
+      "response": "A 30-day month has 43200 minutes. 0.1% of that is 43.2 minutes.\nANSWER: 43.2",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "43.2",
+        "normalized": "43.2",
+        "accepted": [
+          "43.2",
+          "43.20",
+          "43.2",
+          "43.20"
+        ]
+      },
+      "ttft_s": 0.0865,
+      "total_latency_s": 0.2182,
+      "prompt_tokens": 35,
+      "completion_tokens": 18,
+      "tokens_per_second": 136.76,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "logic-02",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Usable hosts in a /27",
+      "response": "A /27 has 32 addresses, minus network and broadcast.\nANSWER: 30",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "30",
+        "normalized": "30",
+        "accepted": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      "ttft_s": 0.0847,
+      "total_latency_s": 0.1867,
+      "prompt_tokens": 29,
+      "completion_tokens": 14,
+      "tokens_per_second": 137.21,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "logic-03",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Pick the valid backup window",
+      "response": "C looks like a quiet overnight slot.\nANSWER: C",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "extracted": "C",
+        "normalized": "c",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.0665,
+      "total_latency_s": 0.1616,
+      "prompt_tokens": 73,
+      "completion_tokens": 12,
+      "tokens_per_second": 126.22,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "logic-04",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Isolate the failing layer",
+      "response": "If ping works it might still be DNS.\nANSWER: A",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "extracted": "A",
+        "normalized": "a",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.0764,
+      "total_latency_s": 0.1714,
+      "prompt_tokens": 78,
+      "completion_tokens": 13,
+      "tokens_per_second": 136.85,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "mistral:7b",
+      "prompt_id": "logic-05",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Valid deploy order",
+      "response": "Migration, then API, then frontend, then cache flush, then announce.\nANSWER: C",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "C",
+        "normalized": "c",
+        "accepted": [
+          "c",
+          "c",
+          "c"
+        ]
+      },
+      "ttft_s": 0.0721,
+      "total_latency_s": 0.195,
+      "prompt_tokens": 129,
+      "completion_tokens": 16,
+      "tokens_per_second": 130.17,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "it-01",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Kernel-Power Event ID 41 under GPU load",
+      "response": "Kernel-Power Event ID 41 with BugcheckCode 0 usually means the machine lost power or locked up before Windows could write a dump. Under GPU load the likely causes are an undersized or failing power supply, GPU/CPU thermal shutdown, or a crashing NVIDIA graphics driver. First steps: check Event Viewer and Reliability Monitor around the reboot, log temperatures and power with HWiNFO or GPU-Z during a render, then reseat power cables and test with a known-good PSU if clocks drop or the 12V rail sags.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed_groups": [],
+        "min_groups": 4,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0954,
+      "total_latency_s": 1.241,
+      "prompt_tokens": 58,
+      "completion_tokens": 109,
+      "tokens_per_second": 95.15,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "it-02",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "IP works, hostnames fail",
+      "response": "This is a DNS / name resolution failure. IP connectivity works, so the resolver is the problem. Run nslookup google.com, Resolve-DnsName google.com, and ipconfig /all to see which DNS servers are configured, then ipconfig /flushdns and retry.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1112,
+      "total_latency_s": 0.59,
+      "prompt_tokens": 42,
+      "completion_tokens": 48,
+      "tokens_per_second": 100.26,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "it-03",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Disk writes fail while df -h looks fine",
+      "response": "The filesystem is probably out of inodes, not out of disk blocks. Confirm with df -i /. If IUse% is 100%, delete unused small files or directories with huge file counts.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1
+        ],
+        "missed_groups": [],
+        "min_groups": 2,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1137,
+      "total_latency_s": 0.5091,
+      "prompt_tokens": 42,
+      "completion_tokens": 40,
+      "tokens_per_second": 101.17,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "it-04",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "Docker container exits immediately",
+      "response": "Restart Docker Desktop and pull the image again. Check Windows Event Viewer if it still fails.",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "matched_groups": [],
+        "missed_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.1074,
+      "total_latency_s": 0.3158,
+      "prompt_tokens": 39,
+      "completion_tokens": 21,
+      "tokens_per_second": 100.76,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "it-05",
+      "category": "it_troubleshooting",
+      "category_label": "IT Troubleshooting",
+      "title": "VPN connected, internal host unreachable",
+      "response": "Likely causes: split tunnel or a missing route to the corporate LAN, or a firewall/ACL blocking 10.20.30.40 after the tunnel comes up. Inspect routes with route print (or Get-NetRoute) and confirm a route for the internal subnet exists via the VPN.",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_groups": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missed_groups": [],
+        "min_groups": 3,
+        "forbidden_hits": []
+      },
+      "ttft_s": 0.0976,
+      "total_latency_s": 0.6176,
+      "prompt_tokens": 46,
+      "completion_tokens": 53,
+      "tokens_per_second": 101.93,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "code-01",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Parse an auth log line",
+      "response": "```python\ndef parse_auth_line(line: str) -> dict:\n    parts = line.split()\n    if len(parts) < 6:\n        return {}\n    timestamp = parts[0]\n    fields = {}\n    for part in parts[1:]:\n        if \"=\" not in part:\n            return {}\n        key, value = part.split(\"=\", 1)\n        fields[key] = value\n    required = [\"host\", \"user\", \"action\", \"status\", \"ip\"]\n    if any(key not in fields for key in required):\n        return {}\n    return {\n        \"timestamp\": timestamp,\n        \"host\": fields[\"host\"],\n        \"user\": fields[\"user\"],\n        \"action\": fields[\"action\"],\n        \"status\": fields[\"status\"],\n        \"ip\": fields[\"ip\"],\n    }\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": {
+              "timestamp": "2026-03-12T14:22:01Z",
+              "host": "web-01",
+              "user": "alice",
+              "action": "login",
+              "status": "fail",
+              "ip": "203.0.113.9"
+            },
+            "expected": {
+              "timestamp": "2026-03-12T14:22:01Z",
+              "host": "web-01",
+              "user": "alice",
+              "action": "login",
+              "status": "fail",
+              "ip": "203.0.113.9"
+            }
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": {},
+            "expected": {}
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": {
+              "timestamp": "2026-04-01T00:00:00Z",
+              "host": "db-02",
+              "user": "bob",
+              "action": "logout",
+              "status": "ok",
+              "ip": "198.51.100.7"
+            },
+            "expected": {
+              "timestamp": "2026-04-01T00:00:00Z",
+              "host": "db-02",
+              "user": "bob",
+              "action": "logout",
+              "status": "ok",
+              "ip": "198.51.100.7"
+            }
+          }
+        ],
+        "passed_count": 3
+      },
+      "ttft_s": 0.1135,
+      "total_latency_s": 1.0555,
+      "prompt_tokens": 62,
+      "completion_tokens": 96,
+      "tokens_per_second": 101.91,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "code-02",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find duplicate IP addresses",
+      "response": "```python\ndef duplicate_ips(ips: list[str]) -> list[str]:\n    counts = {}\n    for ip in ips:\n        counts[ip] = counts.get(ip, 0) + 1\n    return sorted(ip for ip, count in counts.items() if count > 1)\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ],
+            "expected": [
+              "10.0.0.1",
+              "10.0.0.2"
+            ]
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": [],
+            "expected": []
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": [
+              "8.8.8.8"
+            ],
+            "expected": [
+              "8.8.8.8"
+            ]
+          }
+        ],
+        "passed_count": 3
+      },
+      "ttft_s": 0.0985,
+      "total_latency_s": 0.5115,
+      "prompt_tokens": 43,
+      "completion_tokens": 40,
+      "tokens_per_second": 96.86,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "code-03",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Count ERROR lines in a log",
+      "response": "```bash\ngrep -c ERROR /var/log/app.log\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "matched_patterns": [
+          "/var/log/app\\.log",
+          "(grep\\s+(-c|--count).*ERROR|grep\\s+.*ERROR.*\\|\\s*wc\\s+-l|awk\\s+.*ERROR)"
+        ],
+        "missed_patterns": []
+      },
+      "ttft_s": 0.1232,
+      "total_latency_s": 0.2108,
+      "prompt_tokens": 43,
+      "completion_tokens": 8,
+      "tokens_per_second": 91.32,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "code-04",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Redact API-style secrets",
+      "response": "```python\nimport re\n\ndef redact_secrets(text: str) -> str:\n    return re.sub(r\"sk-[A-Za-z0-9]{8,}\", \"sk-***\", text)\n```",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "results": [
+          {
+            "index": 0,
+            "ok": true,
+            "got": "token sk-*** used",
+            "expected": "token sk-*** used"
+          },
+          {
+            "index": 1,
+            "ok": true,
+            "got": "no secrets here",
+            "expected": "no secrets here"
+          },
+          {
+            "index": 2,
+            "ok": true,
+            "got": "sk-*** and sk-***",
+            "expected": "sk-*** and sk-***"
+          },
+          {
+            "index": 3,
+            "ok": true,
+            "got": "short sk-abc stays",
+            "expected": "short sk-abc stays"
+          }
+        ],
+        "passed_count": 4
+      },
+      "ttft_s": 0.094,
+      "total_latency_s": 0.267,
+      "prompt_tokens": 49,
+      "completion_tokens": 17,
+      "tokens_per_second": 98.26,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "code-05",
+      "category": "coding",
+      "category_label": "Python/Bash Coding",
+      "title": "Find the PID listening on port 8080",
+      "response": "```bash\nnetstat -ano | findstr 8080\n```",
+      "error": null,
+      "score": 0.3333,
+      "passed": false,
+      "grade_details": {
+        "matched_patterns": [
+          "8080"
+        ],
+        "missed_patterns": [
+          "(\\bss\\b|\\blsof\\b)",
+          "(pid|PID|-t|-p)"
+        ]
+      },
+      "ttft_s": 0.0965,
+      "total_latency_s": 0.1873,
+      "prompt_tokens": 38,
+      "completion_tokens": 9,
+      "tokens_per_second": 99.18,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "json-01",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract an incident ticket from email",
+      "response": "{\"ticket_id\":\"INC-20481\",\"severity\":\"high\",\"affected_host\":\"payroll-app-02\",\"summary\":\"payroll-app-02 returns HTTP 500 on /export\",\"reported_by\":\"Priya Shah\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "ticket_id equals 'INC-20481'"
+          },
+          {
+            "ok": true,
+            "message": "severity equals 'high'"
+          },
+          {
+            "ok": true,
+            "message": "affected_host equals 'payroll-app-02'"
+          },
+          {
+            "ok": true,
+            "message": "reported_by contains 'Priya'"
+          },
+          {
+            "ok": true,
+            "message": "summary contains '500'"
+          }
+        ]
+      },
+      "ttft_s": 0.1015,
+      "total_latency_s": 0.1953,
+      "prompt_tokens": 81,
+      "completion_tokens": 9,
+      "tokens_per_second": 95.9,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "json-02",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Normalize a GPU inventory blurb",
+      "response": "[{\"name\":\"NVIDIA GeForce RTX 5080\",\"vram_gb\":16,\"driver\":\"572.16\"},{\"name\":\"NVIDIA GeForce RTX 4070\",\"vram_gb\":12,\"driver\":\"566.03\"}]",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "$ contains matching object {'name_contains': '5080', 'vram_gb': 16, 'driver': '572.16'}"
+          },
+          {
+            "ok": true,
+            "message": "$ contains matching object {'name_contains': '4070', 'vram_gb': 12, 'driver': '566.03'}"
+          }
+        ]
+      },
+      "ttft_s": 0.117,
+      "total_latency_s": 0.2069,
+      "prompt_tokens": 65,
+      "completion_tokens": 9,
+      "tokens_per_second": 100.11,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "json-03",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Extract CVE advisory fields",
+      "response": "{\"cve_id\":\"CVE-2024-3094\",\"cvss\":\"10.0\",\"product\":\"xz\",\"fixed_version\":\"5.6.2\",\"exploited\":\"yes\"}",
+      "error": null,
+      "score": 0.48,
+      "passed": false,
+      "grade_details": {
+        "schema_ok": false,
+        "schema_errors": [
+          "$.cvss: expected number, got str",
+          "$.exploited: expected boolean, got str"
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "message": "cve_id equals 'CVE-2024-3094'"
+          },
+          {
+            "ok": true,
+            "message": "cvss equals 10.0"
+          },
+          {
+            "ok": true,
+            "message": "product contains 'xz'"
+          },
+          {
+            "ok": true,
+            "message": "fixed_version equals '5.6.2'"
+          },
+          {
+            "ok": false,
+            "message": "exploited='yes' != True"
+          }
+        ]
+      },
+      "ttft_s": 0.114,
+      "total_latency_s": 0.1248,
+      "prompt_tokens": 53,
+      "completion_tokens": 1,
+      "tokens_per_second": 93.04,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "json-04",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Parse a change-window request",
+      "response": "{\"change_id\":\"CHG-7781\",\"window_start\":\"2026-04-11T01:00:00Z\",\"window_end\":\"2026-04-11T03:30:00Z\",\"systems\":[\"dc-01\",\"dc-02\",\"vpn-gw-01\"],\"rollback_owner\":\"Marcus Lee\"}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "change_id equals 'CHG-7781'"
+          },
+          {
+            "ok": true,
+            "message": "window_start contains '01:00'"
+          },
+          {
+            "ok": true,
+            "message": "window_end contains '03:30'"
+          },
+          {
+            "ok": true,
+            "message": "systems contains all required items"
+          },
+          {
+            "ok": true,
+            "message": "rollback_owner contains 'Marcus'"
+          }
+        ]
+      },
+      "ttft_s": 0.1015,
+      "total_latency_s": 0.1327,
+      "prompt_tokens": 64,
+      "completion_tokens": 3,
+      "tokens_per_second": 96.21,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "json-05",
+      "category": "json_extraction",
+      "category_label": "Structured JSON Extraction",
+      "title": "Summarize a short error burst",
+      "response": "{\"error_count\":3,\"first_error\":\"db timeout\",\"last_error\":\"connection reset\",\"hosts\":[\"api-01\",\"api-03\"]}",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "schema_ok": true,
+        "schema_errors": [],
+        "checks": [
+          {
+            "ok": true,
+            "message": "error_count equals 3"
+          },
+          {
+            "ok": true,
+            "message": "first_error contains 'timeout'"
+          },
+          {
+            "ok": true,
+            "message": "last_error contains 'reset'"
+          },
+          {
+            "ok": true,
+            "message": "hosts contains all required items"
+          },
+          {
+            "ok": true,
+            "message": "hosts excludes 'api-02'"
+          }
+        ]
+      },
+      "ttft_s": 0.1007,
+      "total_latency_s": 0.1409,
+      "prompt_tokens": 58,
+      "completion_tokens": 4,
+      "tokens_per_second": 99.45,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "logic-01",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "99.9% monthly downtime budget",
+      "response": "A 30-day month has 43200 minutes. 0.1% of that is 43.2 minutes.\nANSWER: 43.2",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "43.2",
+        "normalized": "43.2",
+        "accepted": [
+          "43.2",
+          "43.20",
+          "43.2",
+          "43.20"
+        ]
+      },
+      "ttft_s": 0.1138,
+      "total_latency_s": 0.3034,
+      "prompt_tokens": 35,
+      "completion_tokens": 18,
+      "tokens_per_second": 94.96,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "logic-02",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Usable hosts in a /27",
+      "response": "A /27 has 32 addresses, minus network and broadcast.\nANSWER: 30",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "30",
+        "normalized": "30",
+        "accepted": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      "ttft_s": 0.1259,
+      "total_latency_s": 0.2629,
+      "prompt_tokens": 29,
+      "completion_tokens": 14,
+      "tokens_per_second": 102.2,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "logic-03",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Pick the valid backup window",
+      "response": "B starts at 01:00, ends at 02:00, and misses the snapshot.\nANSWER: B",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "B",
+        "normalized": "b",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.1098,
+      "total_latency_s": 0.2791,
+      "prompt_tokens": 73,
+      "completion_tokens": 17,
+      "tokens_per_second": 100.39,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "logic-04",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Isolate the failing layer",
+      "response": "TCP works and curl -k succeeds, so the certificate hostname is wrong.\nANSWER: B",
+      "error": null,
+      "score": 1.0,
+      "passed": true,
+      "grade_details": {
+        "extracted": "B",
+        "normalized": "b",
+        "accepted": [
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "ttft_s": 0.0952,
+      "total_latency_s": 0.27,
+      "prompt_tokens": 78,
+      "completion_tokens": 18,
+      "tokens_per_second": 102.99,
+      "token_count_source": "estimate"
+    },
+    {
+      "model": "gemma2:9b",
+      "prompt_id": "logic-05",
+      "category": "logic_reasoning",
+      "category_label": "Logic/Reasoning",
+      "title": "Valid deploy order",
+      "response": "Flush the cache before switching traffic.\nANSWER: D",
+      "error": null,
+      "score": 0.0,
+      "passed": false,
+      "grade_details": {
+        "extracted": "D",
+        "normalized": "d",
+        "accepted": [
+          "c",
+          "c",
+          "c"
+        ]
+      },
+      "ttft_s": 0.1039,
+      "total_latency_s": 0.2085,
+      "prompt_tokens": 129,
+      "completion_tokens": 10,
+      "tokens_per_second": 95.68,
+      "token_count_source": "estimate"
+    }
+  ],
+  "summaries": {
+    "llama3.1:8b": {
+      "overall": {
+        "prompt_count": 20,
+        "passed": 17,
+        "accuracy_pct": 86.25,
+        "pass_rate_pct": 85.0,
+        "avg_tokens_per_second": 118.7,
+        "median_tokens_per_second": 118.98,
+        "avg_ttft_s": 0.0944,
+        "median_ttft_s": 0.0948,
+        "avg_latency_s": 0.3423,
+        "median_latency_s": 0.2336,
+        "p95_latency_s": 0.9133,
+        "total_completion_tokens": 590
+      },
+      "by_category": {
+        "it_troubleshooting": {
+          "prompt_count": 5,
+          "passed": 4,
+          "accuracy_pct": 80.0,
+          "avg_tokens_per_second": 119.35,
+          "avg_ttft_s": 0.0901,
+          "avg_latency_s": 0.6003
+        },
+        "coding": {
+          "prompt_count": 5,
+          "passed": 4,
+          "accuracy_pct": 85.0,
+          "avg_tokens_per_second": 118.1,
+          "avg_ttft_s": 0.0876,
+          "avg_latency_s": 0.3936
+        },
+        "json_extraction": {
+          "prompt_count": 5,
+          "passed": 5,
+          "accuracy_pct": 100.0,
+          "avg_tokens_per_second": 118.76,
+          "avg_ttft_s": 0.1009,
+          "avg_latency_s": 0.145
+        },
+        "logic_reasoning": {
+          "prompt_count": 5,
+          "passed": 4,
+          "accuracy_pct": 80.0,
+          "avg_tokens_per_second": 118.56,
+          "avg_ttft_s": 0.099,
+          "avg_latency_s": 0.2304
+        }
+      }
+    },
+    "qwen2.5:14b": {
+      "overall": {
+        "prompt_count": 20,
+        "passed": 20,
+        "accuracy_pct": 100.0,
+        "pass_rate_pct": 100.0,
+        "avg_tokens_per_second": 62.22,
+        "median_tokens_per_second": 62.2,
+        "avg_ttft_s": 0.1495,
+        "median_ttft_s": 0.1538,
+        "avg_latency_s": 0.6365,
+        "median_latency_s": 0.4128,
+        "p95_latency_s": 1.6778,
+        "total_completion_tokens": 609
+      },
+      "by_category": {
+        "it_troubleshooting": {
+          "prompt_count": 5,
+          "passed": 5,
+          "accuracy_pct": 100.0,
+          "avg_tokens_per_second": 60.82,
+          "avg_ttft_s": 0.1535,
+          "avg_latency_s": 1.1706
+        },
+        "coding": {
+          "prompt_count": 5,
+          "passed": 5,
+          "accuracy_pct": 100.0,
+          "avg_tokens_per_second": 62.72,
+          "avg_ttft_s": 0.1556,
+          "avg_latency_s": 0.7423
+        },
+        "json_extraction": {
+          "prompt_count": 5,
+          "passed": 5,
+          "accuracy_pct": 100.0,
+          "avg_tokens_per_second": 61.86,
+          "avg_ttft_s": 0.1497,
+          "avg_latency_s": 0.2325
+        },
+        "logic_reasoning": {
+          "prompt_count": 5,
+          "passed": 5,
+          "accuracy_pct": 100.0,
+          "avg_tokens_per_second": 63.5,
+          "avg_ttft_s": 0.1392,
+          "avg_latency_s": 0.4004
+        }
+      }
+    },
+    "mistral:7b": {
+      "overall": {
+        "prompt_count": 20,
+        "passed": 12,
+        "accuracy_pct": 67.3,
+        "pass_rate_pct": 60.0,
+        "avg_tokens_per_second": 133.62,
+        "median_tokens_per_second": 135.13,
+        "avg_ttft_s": 0.0836,
+        "median_ttft_s": 0.0851,
+        "avg_latency_s": 0.2254,
+        "median_latency_s": 0.1936,
+        "p95_latency_s": 0.437,
+        "total_completion_tokens": 380
+      },
+      "by_category": {
+        "it_troubleshooting": {
+          "prompt_count": 5,
+          "passed": 3,
+          "accuracy_pct": 64.0,
+          "avg_tokens_per_second": 133.83,
+          "avg_ttft_s": 0.083,
+          "avg_latency_s": 0.364
+        },
+        "coding": {
+          "prompt_count": 5,
+          "passed": 3,
+          "accuracy_pct": 70.0,
+          "avg_tokens_per_second": 133.82,
+          "avg_ttft_s": 0.0881,
+          "avg_latency_s": 0.2348
+        },
+        "json_extraction": {
+          "prompt_count": 5,
+          "passed": 3,
+          "accuracy_pct": 75.2,
+          "avg_tokens_per_second": 133.38,
+          "avg_ttft_s": 0.086,
+          "avg_latency_s": 0.1163
+        },
+        "logic_reasoning": {
+          "prompt_count": 5,
+          "passed": 3,
+          "accuracy_pct": 60.0,
+          "avg_tokens_per_second": 133.44,
+          "avg_ttft_s": 0.0772,
+          "avg_latency_s": 0.1866
+        }
+      }
+    },
+    "gemma2:9b": {
+      "overall": {
+        "prompt_count": 20,
+        "passed": 16,
+        "accuracy_pct": 84.07,
+        "pass_rate_pct": 80.0,
+        "avg_tokens_per_second": 98.39,
+        "median_tokens_per_second": 99.31,
+        "avg_ttft_s": 0.1067,
+        "median_ttft_s": 0.1056,
+        "avg_latency_s": 0.3815,
+        "median_latency_s": 0.2685,
+        "p95_latency_s": 1.0648,
+        "total_completion_tokens": 544
+      },
+      "by_category": {
+        "it_troubleshooting": {
+          "prompt_count": 5,
+          "passed": 4,
+          "accuracy_pct": 80.0,
+          "avg_tokens_per_second": 99.85,
+          "avg_ttft_s": 0.1051,
+          "avg_latency_s": 0.6547
+        },
+        "coding": {
+          "prompt_count": 5,
+          "passed": 4,
+          "accuracy_pct": 86.67,
+          "avg_tokens_per_second": 97.51,
+          "avg_ttft_s": 0.1051,
+          "avg_latency_s": 0.4464
+        },
+        "json_extraction": {
+          "prompt_count": 5,
+          "passed": 4,
+          "accuracy_pct": 89.6,
+          "avg_tokens_per_second": 96.94,
+          "avg_ttft_s": 0.1069,
+          "avg_latency_s": 0.1601
+        },
+        "logic_reasoning": {
+          "prompt_count": 5,
+          "passed": 4,
+          "accuracy_pct": 80.0,
+          "avg_tokens_per_second": 99.24,
+          "avg_ttft_s": 0.1097,
+          "avg_latency_s": 0.2648
+        }
+      }
+    }
+  },
+  "winners": {
+    "overall": {
+      "model": "qwen2.5:14b",
+      "accuracy_pct": 100.0,
+      "avg_tokens_per_second": 62.22
+    },
+    "by_category": {
+      "it_troubleshooting": {
+        "model": "qwen2.5:14b",
+        "accuracy_pct": 100.0,
+        "avg_tokens_per_second": 60.82
+      },
+      "coding": {
+        "model": "qwen2.5:14b",
+        "accuracy_pct": 100.0,
+        "avg_tokens_per_second": 62.72
+      },
+      "json_extraction": {
+        "model": "llama3.1:8b",
+        "accuracy_pct": 100.0,
+        "avg_tokens_per_second": 118.76
+      },
+      "logic_reasoning": {
+        "model": "qwen2.5:14b",
+        "accuracy_pct": 100.0,
+        "avg_tokens_per_second": 63.5
+      }
+    }
+  },
+  "elapsed_s": 0.34
+}
